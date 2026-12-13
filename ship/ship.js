@@ -29,7 +29,7 @@ export { THREE };
 export const DECKS = [
   { id: 'bridge',      k: '01', name: 'Bridge',      href: 'index.html',       accent: '178 216 248', line: 'the beam, end to end' },
   { id: 'observatory', k: '02', name: 'Observatory', href: 'observatory.html', accent: '126 224 255', line: 'two signals, every number' },
-  { id: 'lab',         k: '03', name: 'Light Lab',   href: 'lab.html',         accent: '255 212 96',  line: 'six benches, break something' },
+  { id: 'lab',         k: '03', name: 'Light Lab',   href: 'lab.html',         accent: '255 212 96',  line: 'seven benches, break something' },
   { id: 'gamma',       k: '04', name: 'Gamma Attic', href: 'gamma.html',       accent: '226 120 180', line: 'the top of the ruler' },
   { id: 'senses',      k: '05', name: 'Spectral Zoo', href: 'senses.html',     accent: '120 224 170', line: 'who senses what' },
 ];

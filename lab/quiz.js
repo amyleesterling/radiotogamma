@@ -1,4 +1,5 @@
-/* lab/quiz.js: the predict-first quiz. Six questions, one per bench; the
+/* lab/quiz.js: the predict-first quiz. One question per bench, or two where a bench
+   has two things to predict; the
    answer stays sealed until the visitor commits to a guess. A bench that
    has been made to show its phenomenon earns a "demonstrated" tag. */
 export function quiz(button, questions, demonstrated) {

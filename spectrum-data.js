@@ -206,5 +206,27 @@ window.SPECTRUM_DATA = (() => {
       d: 'Facial pits detect the radiant heat of warm-blooded prey glowing at <b>5 to 30 µm</b>, sharp enough to strike in total darkness. Not seen as color: absorbed and felt, four octaves below your red.' },
   ];
 
-  return { LANDMARKS, STORIES, SCALE_OBJECTS, ZOO };
+  // The LEDs on the Light Lab's LED bench. nm is a typical peak wavelength
+  // for a common small LED of that colour (the bench derives frequency and
+  // photon energy from it); chip is the semiconductor family typically used;
+  // vf is the typical forward-voltage range near 20 mA and vfTyp the single
+  // value the bench does its resistor sums with; fwhm (nm) is only the width
+  // of the peak in the bench's spectrum sketch. White is a blue chip under a
+  // phosphor: nm is the blue peak, phosphor the centre and width of the
+  // sketched yellow hump. Sources: the materials and the white LED's 465 nm
+  // blue and 500 to 700 nm phosphor from Wikipedia, "Light-emitting diode";
+  // voltages from datasheets (Cree C503B: red and amber 2.1 V, green and
+  // blue 3.2 V typical at 20 mA; Vishay TSAL6100, 940 nm GaAlAs: 1.35 V
+  // typical; Marktech MT5365-UV, 365 nm: 3.6 V typical).
+  const LEDS = [
+    { id: 'ir',    name: 'Infrared',    nm: 940, chip: 'GaAs, AlGaAs', long: 'gallium arsenide, usually with aluminium', vf: [1.2, 1.6], vfTyp: 1.35, fwhm: 50, landmark: 'tv-remote' },
+    { id: 'red',   name: 'Red',         nm: 630, chip: 'AlGaInP',      long: 'aluminium gallium indium phosphide; older reds are AlGaAs or GaAsP', vf: [1.8, 2.2], vfTyp: 2.0, fwhm: 20 },
+    { id: 'amber', name: 'Amber',       nm: 590, chip: 'AlGaInP',      long: 'aluminium gallium indium phosphide, with more aluminium than red; older ambers are GaAsP', vf: [2.0, 2.2], vfTyp: 2.1, fwhm: 16 },
+    { id: 'green', name: 'Green',       nm: 525, chip: 'InGaN',        long: 'indium gallium nitride, the blue LED\'s crystal with more indium', vf: [2.8, 3.4], vfTyp: 3.2, fwhm: 32 },
+    { id: 'blue',  name: 'Blue',        nm: 470, chip: 'InGaN',        long: 'indium gallium nitride', vf: [2.8, 3.4], vfTyp: 3.2, fwhm: 24 },
+    { id: 'white', name: 'White',       nm: 465, chip: 'InGaN + phosphor', long: 'a blue indium gallium nitride chip under a yellow phosphor, cerium-doped YAG', vf: [2.8, 3.4], vfTyp: 3.2, fwhm: 24, phosphor: { nm: 560, fwhm: 125, level: 0.62, lo: 500, hi: 700 } },
+    { id: 'uv',    name: 'Ultraviolet', nm: 365, chip: 'AlGaN, InGaN', long: 'gallium nitride alloyed with aluminium or a trace of indium', vf: [3.2, 4.0], vfTyp: 3.6, fwhm: 12 },
+  ];
+
+  return { LANDMARKS, STORIES, SCALE_OBJECTS, ZOO, LEDS };
 })();
