@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Light Lab · Radio to Gamma</title>
-<meta name="description" content="Six benches of real optics in miniature: a prism, a CD, a garden-hose rainbow, a sky, a soap film, a hologram. Predict first, then break something.">
+<meta name="description" content="Seven benches of real physics in miniature: a prism, a CD, a garden-hose rainbow, a sky, a soap film, a hologram, an LED. Predict first, then break something.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Radio to Gamma">
 <meta property="og:title" content="The Light Lab · Radio to Gamma">
-<meta property="og:description" content="Six benches of real optics in miniature: a prism, a CD, a garden-hose rainbow, a sky, a soap film, a hologram. Predict first, then break something.">
+<meta property="og:description" content="Seven benches of real physics in miniature: a prism, a CD, a garden-hose rainbow, a sky, a soap film, a hologram, an LED. Predict first, then break something.">
 <meta property="og:url" content="https://radiotogamma.com/lab.html">
 <meta property="og:image" content="https://radiotogamma.com/og-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -71,6 +71,12 @@
   body[data-deck="lab"] .finder b { position: absolute; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); filter: blur(1px); box-shadow: 0 0 8px currentColor; }
   body[data-deck="lab"] .deck-foot a { color: rgb(var(--deck)); }
   body[data-deck="lab"] .stage-head .lede b { font-weight: 500; }
+  /* bench 07: the spectrum sketch, and the labels that carry a live number */
+  body[data-deck="lab"] .ledspec canvas { display: block; width: 100%; height: 54px; }
+  body[data-deck="lab"] .ledspec .ax { display: flex; justify-content: space-between; margin-top: 4px; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; color: rgb(var(--dim)); }
+  body[data-deck="lab"] .ledtag { position: absolute; white-space: nowrap; font-size: 11px; letter-spacing: .04em; color: rgb(var(--ink) / .92); background: rgb(var(--void) / .5); padding: 1px 5px; border-radius: 3px; pointer-events: none; }
+  body[data-deck="lab"] .ledtag.ledname { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--dim)); background: none; }
+  body[data-deck="lab"] .how a { color: rgb(var(--deck)); }
   body[data-deck="lab"] .how { font-size: 13px; color: rgb(var(--dim)); line-height: 1.6; max-width: 76ch; margin: 10px 0 0; }
 
   /* ---- the quiz: a holopanel floating over the deck ---- */
@@ -106,7 +112,7 @@
   .quizpanel .qnote { font-size: 11px; color: rgb(var(--dim)); }
   .quizpanel .score { font-family: var(--sans); font-size: 17px; color: rgb(var(--ink)); margin: 6px 0 10px; }
   @media (prefers-reduced-motion: reduce) { .quizpanel.answered .reveal, body[data-deck="lab"] .voice.is-new, body[data-deck="lab"] .pop { animation: none; } }
-  @media (max-width: 600px) { body[data-deck="lab"] .finder { width: 150px; } body[data-deck="lab"] .vp-note { max-width: 70%; } body[data-deck="lab"] .vp-note.right { display: none; } }
+  @media (max-width: 600px) { body[data-deck="lab"] .finder { width: 150px; } body[data-deck="lab"] .ledspec canvas { height: 34px; } body[data-deck="lab"] .ledspec .k { letter-spacing: .1em; margin-bottom: 6px; white-space: nowrap; } body[data-deck="lab"] #vpLed .vp-note { max-width: 92%; } body[data-deck="lab"] .vp-note { max-width: 70%; } body[data-deck="lab"] .vp-note.right { display: none; } }
 </style>
 </head>
 <body>
@@ -115,14 +121,14 @@
     <div class="intro">
       <div class="tag" style="font-family: var(--mono); font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: rgb(var(--deck));">Deck 03 · the Light Lab</div>
       <h1>Reach in and <em>mess with it.</em></h1>
-      <p class="lede">Six benches, one octave of spectrum. Each instrument runs the real equation in miniature: Snell and Cauchy, the grating equation, Descartes' caustic, Rayleigh's fourth power, two-beam interference, and a hologram's cross term. Every bench has a dial that goes past what the world allows, so you can see what the physics does when you push it. Make your guess before you turn anything.</p>
+      <p class="lede">Seven benches, one octave of spectrum. Each instrument runs the real equation in miniature: Snell and Cauchy, the grating equation, Descartes' caustic, Rayleigh's fourth power, two-beam interference, a hologram's cross term, and Planck's E = hf across the band gap of an LED. Every bench has a dial that goes past what the world allows, so you can see what the physics does when you push it. Make your guess before you turn anything.</p>
       <div class="row">
         <button class="quizbtn" id="quizToggle" type="button" aria-haspopup="dialog" data-holo-tap>Light quiz · predict first</button>
         <span class="how">The strip under each bench is the visible octave, 750 to 380 nm, lit by whatever that bench is doing to the light. Drag the lower right corner of any bench to make it taller.</span>
       </div>
       <nav class="benchmap" aria-label="Benches">
         <a href="#prism" data-holo-tap><span class="k">01</span>Prism</a><a href="#cd" data-holo-tap><span class="k">02</span>The CD</a><a href="#hose" data-holo-tap><span class="k">03</span>Garden hose</a>
-        <a href="#sky" data-holo-tap><span class="k">04</span>Build a sky</a><a href="#film" data-holo-tap><span class="k">05</span>Soap film</a><a href="#holo" data-holo-tap><span class="k">06</span>Hologram</a>
+        <a href="#sky" data-holo-tap><span class="k">04</span>Build a sky</a><a href="#film" data-holo-tap><span class="k">05</span>Soap film</a><a href="#holo" data-holo-tap><span class="k">06</span>Hologram</a><a href="#led" data-holo-tap><span class="k">07</span>LED</a>
       </nav>
     </div>
 
@@ -198,8 +204,21 @@
       <div class="ctrl"></div><div class="out"></div>
     </section>
 
+    <section class="stage" id="led">
+      <div class="stage-head"><div class="tag">Bench 07 · LED</div><h2>Electricity in, one colour out. <em>Which colour costs the most volts?</em></h2>
+        <p class="lede">A light-emitting diode is a crystal with a gap in it. Push an electron across the junction and it falls through that gap, giving up the difference as a single photon, so the gap sets the colour: E = hc/λ, a wide gap for blue, a narrow one for infrared. Pick an LED and read its photon. Then wire it up: the supply has more volts than the LED will take, and a resistor has to drop the rest, R = (V<sub>s</sub> − V<sub>f</sub>) / I, at the 20 mA most small LEDs are specified for. Starve it, take the resistor out, and then look at white, which no gap can make.</p></div>
+      <div class="viewport" id="vpLed" style="height: clamp(320px, 56vh, 560px)">
+        <div class="vhud"></div>
+        <div class="vp-note">Gap height follows the photon energy. The glow, the electron and the spectrum are sketches, not measurements.</div>
+        <div class="vp-note right">brightness follows the current</div>
+        <div class="fallback">A small LED wired to a supply through a resistor with its colour bands painted, glowing the colour of its wavelength; beside it an electron falls across a gap as tall as the photon's energy and a photon of that colour leaves. The readouts and dials below still work.</div>
+      </div>
+      <div class="ctrl"></div><div class="out"></div>
+      <p class="how">Build one: <a href="https://sophandcoco.com/maker.html" rel="noopener">solder LEDs onto a little tree at the Soph &amp; Coco Maker Table</a>.</p>
+    </section>
+
     <footer class="deck-foot">
-      <p>Everything on this deck runs on the real physics in miniature: Snell and Cauchy dispersion in glass, interference from a CD's 1.6 µm track spacing, Descartes' 42° water-droplet caustic, Rayleigh's 1/λ⁴ scattering, two reflections a few hundred nanometres apart in a soap film, and a hologram's fringes solved from |O + R|² and read back out with the grating equation. Illustrative in scale where the stage says so, honest in mechanism everywhere.</p>
+      <p>Everything on this deck runs on the real physics in miniature: Snell and Cauchy dispersion in glass, interference from a CD's 1.6 µm track spacing, Descartes' 42° water-droplet caustic, Rayleigh's 1/λ⁴ scattering, two reflections a few hundred nanometres apart in a soap film, a hologram's fringes solved from |O + R|² and read back out with the grating equation, and an LED's photon from E = hc/λ with its resistor from Ohm's law. Illustrative in scale where the stage says so, honest in mechanism everywhere.</p>
       <p>Want a full optical bench with lenses, mirrors and dispersive glass you arrange yourself? The open-source <a href="https://phydemo.app/ray-optics/">Ray Optics Simulation</a> is the deep end of this pool.</p>
       <div class="hatches">
         <a class="hatch" href="observatory.html" data-holo-tap><span class="k">Deck 02</span><span class="t">Observatory</span><span class="d">Two signals, every number.</span></a>
@@ -220,20 +239,21 @@
   import * as sky from './lab/sky.js';
   import * as film from './lab/film.js';
   import * as holo from './lab/holo.js';
+  import * as led from './lab/led.js';
   ship.mount({ deck: 'lab' });
-  // six benches of shaders is a lot of GPU for a phone, so each one builds
+  // seven benches of shaders is a lot of GPU for a phone, so each one builds
   // itself the first time it scrolls into view rather than all at once
   ship.lazy = true;
 
   const demonstrated = {};
-  const benches = [['vpPrism', prism], ['vpCd', cd], ['vpHose', hose], ['vpSky', sky], ['vpFilm', film], ['vpHolo', holo]];
+  const benches = [['vpPrism', prism], ['vpCd', cd], ['vpHose', hose], ['vpSky', sky], ['vpFilm', film], ['vpHolo', holo], ['vpLed', led]];
   for (const [id, mod] of benches) {
     const el = document.getElementById(id), section = el.closest('.stage');
     try {
-      mod.mount({ el, hud: el.querySelector('.vhud'), ctrl: section.querySelector('.ctrl'), out: section.querySelector('.out'), solved() { demonstrated[mod.question.id] = true; } });
+      mod.mount({ el, hud: el.querySelector('.vhud'), ctrl: section.querySelector('.ctrl'), out: section.querySelector('.out'), solved(id) { demonstrated[id || mod.question.id] = true; } });
     } catch (e) { console.error('bench ' + id + ' failed:', e); }
   }
-  quiz(document.getElementById('quizToggle'), benches.map(b => b[1].question), demonstrated);
+  quiz(document.getElementById('quizToggle'), benches.flatMap(b => b[1].questions || [b[1].question]), demonstrated);
   ship.watchEntrances();
   window.__ok = 1;
 </script>

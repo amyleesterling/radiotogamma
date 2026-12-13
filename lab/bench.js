@@ -1,4 +1,4 @@
-/* lab/bench.js: what the six benches of the Light Lab share.
+/* lab/bench.js: what the seven benches of the Light Lab share.
  *
  * Every bench is a ship.viewport with its own scene; the things they have in
  * common live here rather than six times over: the spectral colour function

@@ -175,6 +175,40 @@ export const DECADE_LABELS = (() => {
   return out;
 })();
 
+/* ---- an LED and the resistor it needs -------------------------------------
+   An LED drops a roughly fixed forward voltage Vf once it is lit, so a supply
+   of Vs volts has Vs - Vf left over, and a series resistor sets the current
+   by Ohm's law: R = (Vs - Vf) / I. Resistors are sold in preferred values;
+   E12 is twelve per decade, each about 20% above the last (IEC 60063), and
+   the first two colour bands are the two digits, the third the power of ten
+   (IEC 60062). */
+export const E12 = [10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82];
+export const seriesResistor = (vs, vf, amps) => (vs - vf) / amps;
+/* the E12 value closest to `ohms` in plain ohms (not in ratio), so the page
+   can say "nearest" and mean what a person means by it */
+export function nearestE12(ohms) {
+  if (!(ohms > 0)) return 0;
+  const d = Math.floor(log10(ohms));
+  let best = 0, bd = Infinity;
+  for (let e = d - 2; e <= d; e++) for (const m of E12) {
+    const v = parseFloat((m * Math.pow(10, e)).toPrecision(2)), dist = Math.abs(v - ohms);
+    if (dist <= bd) { bd = dist; best = v; }   // a tie goes to the larger value: less current, the safe side
+  }
+  return best;
+}
+/* a two-digit preferred value as its colour-code digits: [first, second,
+   power of ten], so 150 ohms is [1, 5, 1] and 4.7 ohms is [4, 7, -1] */
+export function resistorDigits(ohms) {
+  let e = Math.floor(log10(ohms)) - 1, m = Math.round(ohms / Math.pow(10, e));
+  if (m >= 100) { m = Math.round(m / 10); e++; }
+  return [Math.floor(m / 10), m % 10, e];
+}
+export function fmtOhms(r, plain) {
+  const wrap = u => plain ? ' ' + u : ' <span class="u">' + u + '</span>';
+  const n = v => String(parseFloat(v.toPrecision(3)));
+  return r >= 1e6 ? n(r / 1e6) + wrap('MΩ') : r >= 1e3 ? n(r / 1e3) + wrap('kΩ') : n(r) + wrap('Ω');
+}
+
 const RTG = {
   C, H, K_B, EV, EV_PER_HZ, WIEN, SIGMA, F0, F1, VIS_LO, VIS_HI, BANDS,
   clamp, posOf, freqAt, visPos, visFreq, bandOf, lambdaOf, freqOfLambda, periodOf,
@@ -182,7 +216,7 @@ const RTG = {
   tempOfPeakFreq, stefanBoltzmann, planckRel, bbRGB, lambdaRGB, freqRGB,
   num, unit, fmtFreq, fmtWave, fmtEnergy, fmtPeriod, fmtPower, fmtJoules, fmtLength,
   fmtTemp, sci, ratioWord, octaves, decades, landmarks, landmarkById, landmarkAt,
-  nearestLandmark, DECADE_LABELS,
+  nearestLandmark, DECADE_LABELS, E12, seriesResistor, nearestE12, resistorDigits, fmtOhms,
 };
 if (typeof window !== 'undefined') window.RTG = RTG;
 export default RTG;
