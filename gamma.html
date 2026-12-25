@@ -822,6 +822,7 @@ function fogReadout() {
   const lam = inv > 0 ? 1 / inv : Infinity; fog.lambda = lam;
   const surv = Math.exp(-d / lam);
   $('fogELine').innerHTML = fmtEB(E);
+  fogE.setAttribute('aria-valuetext', fmtEB(E, true)); fogD.setAttribute('aria-valuetext', fmtDist(d));
   $('fogDLine').innerHTML = fmtDist(d) + (fog.src ? ' · ' + fog.src : '') + ' · ' + fmtLy(d);
   $('fogMfp').innerHTML = isFinite(lam) ? fmtDist(lam) : '∞';
   $('fogMfpM').textContent = isFinite(lam) ? 'the average distance before this photon meets a partner it can pair with: ' + fmtLy(lam) : 'nothing in the background light can pair with a photon this low; it flies forever';

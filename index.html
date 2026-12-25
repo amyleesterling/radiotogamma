@@ -962,6 +962,7 @@ function renderApple() {
   const Eabs = E * absF, eV = P.energyEV(fApple), phots = P.photonsPerSecond(Pw, fApple);
   document.getElementById('appleFLine').innerHTML = P.fmtFreq(fApple) + ' · ' + band.name + ' · ' + P.fmtWave(fApple);
   document.getElementById('applePLine').innerHTML = P.fmtPower(Pw);
+  applePowEl.setAttribute('aria-valuetext', P.fmtPower(Pw, true));   // the raw 0 to 1000 means nothing to a screen reader
   document.getElementById('applePhot').innerHTML = P.sci(phots) + ' <span class="u">/s</span>';
   document.getElementById('applePhotMeta').innerHTML = 'at ' + P.fmtPower(Pw) + ', each photon carrying ' + P.fmtEnergy(fApple);
   document.getElementById('appleEnergy').innerHTML = P.fmtJoules(E);
@@ -1152,6 +1153,7 @@ function glowRender() {
   const f = P.wienPeakFreq(T), onBar = f >= 1e4 && f <= 1e20, band = P.bandOf(f);
   if (onBar) aria(probeGlow, f, F0, F1);
   glowSlider.value = sliderV(T);
+  glowSlider.setAttribute('aria-valuetext', P.fmtTemp(T, true) + (presetName ? ', ' + presetName : ''));
   document.getElementById('glowLine').innerHTML = P.fmtTemp(T) + (presetName ? ' · ' + presetName : '') + (onBar ? '' : ' · the peak has left the end of the beam');
   document.getElementById('glowPeak').innerHTML = P.fmtWave(f);
   document.getElementById('glowPeakMeta').innerHTML = P.fmtFreq(f) + ' · ' + band.name;

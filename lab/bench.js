@@ -135,7 +135,7 @@ export function dial(host, { label, min, max, step = 'any', value, fmt = v => v,
   el.innerHTML = `<label class="dial-k" for="${id}"><span>${label}</span><b></b></label><input class="beam" id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"${aria ? ` aria-label="${aria}"` : ''}>`;
   host.appendChild(el);
   const input = el.querySelector('input'), out = el.querySelector('b');
-  const show = () => { out.innerHTML = fmt(+input.value); };
+  const show = () => { out.innerHTML = fmt(+input.value); input.setAttribute('aria-valuetext', out.textContent); };   // the readout beside the label, said in its units
   input.addEventListener('input', () => { show(); onInput && onInput(+input.value, 'input'); });
   input.addEventListener('change', () => { onInput && onInput(+input.value, 'change'); });
   show();
