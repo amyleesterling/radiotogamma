@@ -1165,7 +1165,7 @@ function glowRender() {
   document.getElementById('glowNote').innerHTML = seeNote(T, band.name) + (presetWhy ? ' <span class="caveat">' + presetName + ': ' + presetWhy + '</span>' : '');
   // against your own glow: skin at 310 K, 523 W/m^2, peaking at 9.35 um
   const youP = P.stefanBoltzmann(310), youF = P.wienPeakFreq(310), rp = Pw / youP, rf = f / youF;
-  const powWord = rp > 1.5 ? P.ratioWord(rp) + '× brighter than your skin' : rp < 0.67 ? '1/' + P.ratioWord(1 / rp) + ' of your skin\u2019s glow' : 'about as bright as your skin';
+  const powWord = rp > 1.5 ? rword(rp) + '× brighter than your skin' : rp < 0.67 ? '1/' + rword(1 / rp) + ' of your skin\u2019s glow' : 'about as bright as your skin';
   const peakWord = rf > 1.5 ? 'peaking ' + P.ratioWord(rf) + '× higher up the beam than you do' : rf < 0.67 ? 'peaking ' + P.ratioWord(1 / rf) + '× lower down the beam than you do' : 'peaking about where you do';
   const you = (presetName === 'You') ? 'This is you: 523 watts from every square metre of skin, all of it infrared, which is why a thermal camera sees you in the dark.' : 'Compared to you: ' + powWord + ', ' + peakWord + '.';
   document.getElementById('glowYou').innerHTML = you;
