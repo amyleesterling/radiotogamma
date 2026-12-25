@@ -1164,6 +1164,7 @@ function renderRatio() {
   const w = K.ratioExact(r);
   if (r < 1.05) {
     $('ratioBig').innerHTML = '<span class="x">×</span>' + w;
+    $('ratioBig').classList.remove('long');   // a long ratio shown just before would leave this short one in the small face
     $('ratioRel').innerHTML = tag('a') + ' and ' + tag('b') + ' sit at almost the same frequency, within ' + ((r - 1) * 100).toFixed(1) +
       '%.<span class="sub">Whatever separates them in daily life, it is not their place on the spectrum.</span>';
   } else {
