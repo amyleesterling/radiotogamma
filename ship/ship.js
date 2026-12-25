@@ -351,12 +351,14 @@ function createShip() {
       open.el.classList.remove('is-full'); document.body.classList.remove('vp-lock');
       ship.focused = null;
       window.scrollTo(0, open.scrollBack || 0);
-      const b = open.el.querySelector('.vp-focus'); if (b && !vp) b.focus();
+      const b = open.el.querySelector('.vp-focus'); if (b) b.setAttribute('aria-label', 'Open this instrument full screen'); if (b && !vp) b.focus();
     }
     if (!vp || vp === open) return;
     vp.scrollBack = scrollY;
     vp.el.classList.add('is-full'); document.body.classList.add('vp-lock');
     ship.focused = vp; vp.visible = true; vp.needs = true;
+    // the same button now closes it, and should say so to a screen reader
+    const fb = vp.el.querySelector('.vp-focus'); if (fb) fb.setAttribute('aria-label', 'Close full screen');
   };
   addEventListener('keydown', e => { if (e.key === 'Escape' && ship.focused) ship.focus(null); });
 
