@@ -115,12 +115,15 @@ const TU = [[1, 's'], [1e-3, 'ms'], [1e-6, 'µs'], [1e-9, 'ns'], [1e-12, 'ps'], 
 const PU = [[1e12, 'TW'], [1e9, 'GW'], [1e6, 'MW'], [1e3, 'kW'], [1, 'W'], [1e-3, 'mW'], [1e-6, 'µW'], [1e-9, 'nW'], [1e-12, 'pW']];
 const JU = [[1e9, 'GJ'], [1e6, 'MJ'], [1e3, 'kJ'], [1, 'J'], [1e-3, 'mJ'], [1e-6, 'µJ']];
 
-export const num = v => v < 10 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : String(Math.round(v));
+/* three significant figures. The cuts sit where the rounding carries, so 9.996
+   reads 10.0 rather than 10.00, and 99.96 reads 100 rather than 100.0 */
+export const num = v => v < 9.995 ? v.toFixed(2) : v < 99.95 ? v.toFixed(1) : String(Math.round(v));
 /* a value in the best unit of a ladder; `html` wraps the unit in <span class="u">
    so a deck can style it, `plain` is for aria text and canvas labels */
 export function unit(x, table, fallback, plain) {
   const wrap = u => plain ? ' ' + u : ' <span class="u">' + u + '</span>';
-  for (const [d, u] of table) if (x >= d) return num(x / d) + wrap(u);
+  // 0.9995 of a rung already rounds to 1.00 of it: 999.6 kHz is 1.00 MHz, not 1000 kHz
+  for (const [d, u] of table) if (x >= d * 0.9995) return num(x / d) + wrap(u);
   return x.toExponential(2) + wrap(fallback);
 }
 export const fmtFreq = (f, plain) => unit(f, FU, 'Hz', plain);
