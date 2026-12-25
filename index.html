@@ -316,7 +316,8 @@ function dragStrip(host, handle, onPos, onEnd) {
     if (e.button != null && e.button !== 0) return;
     e.preventDefault(); handle.setPointerCapture(e.pointerId); onPos(pos(e));
     const move = ev => onPos(pos(ev));
-    const up = () => { handle.removeEventListener('pointermove', move); if (onEnd) onEnd(); };
+    // whichever of pointerup / pointercancel ends the drag, the other must go too, or one stale `up` is left behind per drag
+    const up = () => { handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up); if (onEnd) onEnd(); };
     handle.addEventListener('pointermove', move);
     handle.addEventListener('pointerup', up, { once: true }); handle.addEventListener('pointercancel', up, { once: true });
   };
@@ -563,7 +564,7 @@ function dragProbe(el, set) {
       if (!beam.vp.ray.ray.intersectPlane(beam.plane, beam.hit)) return;
       set(clamp(fOfX(beam.hit.x), 1e4, 1e20), false); render();
     };
-    const up = ev => { el.removeEventListener('pointermove', move); beamEl.classList.remove('is-grabbing');
+    const up = ev => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); beamEl.classList.remove('is-grabbing');
       beam.vp.pick(ev); if (beam.vp.ray.ray.intersectPlane(beam.plane, beam.hit)) { set(clamp(fOfX(beam.hit.x), 1e4, 1e20), true); render(); } };
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerup', up, { once: true }); el.addEventListener('pointercancel', up, { once: true });
@@ -1150,7 +1151,7 @@ ship.viewport(glowEl, {
 probeGlow.addEventListener('pointerdown', e => {
   e.preventDefault(); e.stopPropagation(); probeGlow.setPointerCapture(e.pointerId);
   const move = ev => { glow.vp.pick(ev); if (glow.vp.ray.ray.intersectPlane(glow.plane, glow.hit)) setT(P.tempOfPeakFreq(clamp(fOfX(glow.hit.x), 1e4, 1e20))); };
-  const up = () => probeGlow.removeEventListener('pointermove', move);
+  const up = () => { probeGlow.removeEventListener('pointermove', move); probeGlow.removeEventListener('pointerup', up); probeGlow.removeEventListener('pointercancel', up); };
   probeGlow.addEventListener('pointermove', move);
   probeGlow.addEventListener('pointerup', up, { once: true }); probeGlow.addEventListener('pointercancel', up, { once: true });
 });
