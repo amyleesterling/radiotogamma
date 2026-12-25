@@ -1187,6 +1187,7 @@ function renderRatio() {
 function renderLock() {
   const lo = loM(), fLo = hzOf(lo), f = travHz(), k = K.ratioExact(f / fLo);
   $('lockPos').innerHTML = S.lock > 0 ? P.fmtFreq(f) + ' · the camera is riding the beam' : P.fmtFreq(f);
+  $('lockRange').setAttribute('aria-valuetext', P.fmtFreq(f, true) + ', ' + k + ' times the lower probe');   // the raw 0 to 1000 says nothing
   $('lockChips').innerHTML = [
     ['Frequency', P.fmtFreq(f), '×' + k, 1], ['Energy per photon', P.fmtEnergy(f), '×' + k, 1],
     ['Wavelength', P.fmtWave(f), '÷' + k, 0], ['Period', P.fmtPeriod(f), '÷' + k, 0],
