@@ -50,6 +50,9 @@ export function parseValue(str) {
   const m = String(str).trim().match(/^([\d.]+)\s*(hz|khz|mhz|ghz|thz|phz|ehz|nm|µm|um|mm|cm|km|m|ev|kev|mev|µev|uev|gev)$/i);
   if (!m) return null;
   const v = parseFloat(m[1]); if (!isFinite(v) || v <= 0) return null;
+  /* the one unit where case is the unit: meV is a thousandth of an eV, MeV a
+     million of them, and the energy readout prints both */
+  if (m[2] === 'meV') return P.freqOfEV(v * 1e-3);
   const u = m[2].toLowerCase();
   const F = { hz: 1, khz: 1e3, mhz: 1e6, ghz: 1e9, thz: 1e12, phz: 1e15, ehz: 1e18 };
   const W = { km: 1e3, m: 1, cm: 1e-2, mm: 1e-3, 'µm': 1e-6, um: 1e-6, nm: 1e-9 };
@@ -219,6 +222,7 @@ export function selfTest(extra) {
   ok('parse 532 nm', close(parseValue('532 nm'), green));
   ok('parse 2.4 GHz', close(parseValue('2.4 GHz'), 2.4e9));
   ok('parse 30 keV', close(parseValue('30 keV'), P.freqOfEV(30e3)));
+  ok('parse 131 meV is milli, 1 MeV is mega', close(parseValue('131 meV'), P.freqOfEV(0.131)) && close(parseValue('1 MeV'), P.freqOfEV(1e6)) && close(parseValue('1 mev'), P.freqOfEV(1e6)));
   ok('octaves 10 kHz to 100 EHz ~53.15', close(P.octaves(1e4, 1e20), 53.15, 1e-3));
   ok('decades FM to green 6.75', close(P.decades(100e6, green), 6.751, 1e-3));
   ok('bandOf 532 nm is visible', P.bandOf(green).id === 'visible');
