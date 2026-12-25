@@ -76,7 +76,7 @@
   /* ---- the quiz: a holopanel floating over the deck ---- */
   #quizOverlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 18px; background: rgb(var(--void) / .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   #quizOverlay[hidden] { display: none; }
-  .quizpanel { --holo-glow: 160 124 255; width: min(560px, 100%); max-height: calc(100vh - 36px); overflow-y: auto; font-family: var(--mono); }
+  .quizpanel { --holo-glow: 160 124 255; width: min(560px, 100%); max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); overflow-y: auto; font-family: var(--mono); }   /* dvh: on a phone 100vh is taller than the fixed overlay while the toolbar shows, and the panel's ends fell outside it */
   .quizpanel .qhead { display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; }
   .quizpanel .qtag { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #c9b4ff; }
   .quizpanel .qcount { font-size: 11px; color: rgb(var(--dim)); }
