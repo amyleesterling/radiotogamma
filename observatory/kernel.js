@@ -161,7 +161,7 @@ export const zOfSlider = v => Math.expm1(Math.log1p(Z_MAX) * v / 1000);
 export const sliderOfZ = z => Math.round(Math.log1p(z) / Math.log1p(Z_MAX) * 1000);
 export const fmtZ = z => z < 0.01 ? z.toFixed(4) : z < 1 ? z.toFixed(3) : z < 100 ? z.toFixed(2) : String(Math.round(z));
 export const gyr = t => t < 0.001 ? Math.round(t * 1e9).toLocaleString('en-US') + ' years'
-  : t < 1 ? Math.round(t * 1000) + ' million years' : t.toFixed(t < 10 ? 2 : 1) + ' billion years';
+  : t < 0.9995 ? Math.round(t * 1000) + ' million years' : t.toFixed(t < 9.995 ? 2 : 1) + ' billion years';   // cuts where the rounding carries: never '1000 million' or '10.00 billion'
 
 /* ---- the octave ladder: one step, doubled once per octave ------------------
    0.75 m × 2^n. Each band is marked at the octave where it begins, counting
