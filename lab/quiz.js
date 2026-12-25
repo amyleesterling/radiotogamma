@@ -34,6 +34,9 @@ export function quiz(button, questions, demonstrated) {
     }));
     panel.querySelector('.qnext').addEventListener('click', () => { qi++; show(); });
     panel.querySelector('.qclose').addEventListener('click', close);
+    // the panel is rebuilt for every question, which drops keyboard focus back
+    // to the page behind a modal; put it on the first choice
+    const first = panel.querySelector('.choices button'); if (first) first.focus();
   }
   function results() {
     const n = questions.length;
@@ -45,6 +48,7 @@ export function quiz(button, questions, demonstrated) {
     materialize();
     panel.querySelector('.qnext').addEventListener('click', () => { qi = 0; score = 0; picks = []; show(); });
     panel.querySelectorAll('.qclose').forEach(b => b.addEventListener('click', close));
+    panel.querySelector('.qnext').focus();
   }
   button.addEventListener('click', () => { qi = 0; score = 0; picks = []; overlay.hidden = false; show(); });
 }
