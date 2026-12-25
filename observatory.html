@@ -597,7 +597,7 @@ function decodeState() {
   };
   parse(p.get('a'), 'a'); parse(p.get('b'), 'b');
   const f = (p.get('focus') || '').split('_').map(Number);
-  if (f.length === 2 && isFinite(f[0]) && isFinite(f[1]) && f[1] - f[0] > 0.01) { S.focLo = clamp(f[0], F0, F1); S.focHi = clamp(f[1], F0, F1); }
+  if (f.length === 2 && isFinite(f[0]) && isFinite(f[1]) && f[1] - f[0] > 0.01) setFocus(f[0], f[1]);   // setFocus keeps the span above zero: ?focus=30_40 used to clamp both ends to 20 and divide by a zero-width lens
   const layer = p.get('layer');
   if (['matter', 'wave', 'stories', 'senses', 'sky', 'shift'].includes(layer)) S.layer = layer;
   const z = parseFloat(p.get('z')), src = parseInt(p.get('src'), 10);
