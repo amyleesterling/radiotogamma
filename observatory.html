@@ -811,11 +811,15 @@ function snapPx(f, vp) {
   for (const l of LANDMARKS) { if (!inLens(l.hz)) continue; const d = Math.abs(px(x12(l.hz), 0, 0, vp).x - fx); if (d < bd) { bd = d; best = l; } }
   return best ? best.hz : f;
 }
+// a wheel over the ribbon zooms the lens; where the lens cannot go further
+// (wheeling out at the full view, in at the tightest) it lets the page go on,
+// as the gamma ladder does, so scrolling down the deck is not caught here
 $('vpMain').addEventListener('wheel', e => {
-  e.preventDefault();
   const vp = vpMain.pick(e); const f = hitRibbon(vp, true); if (!f) return;
   const cx = log(f), k = Math.pow(1.2, e.deltaY > 0 ? 1 : -1);
   const nsp = clamp(span() * k, 0.02, F1 - F0);
+  if (Math.abs(nsp - span()) < 1e-9) return;
+  e.preventDefault();
   setFocus(cx - (cx - S.focLo) * nsp / span(), cx + (S.focHi - cx) * nsp / span());
   render();
 }, { passive: false });
