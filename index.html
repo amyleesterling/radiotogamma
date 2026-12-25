@@ -532,9 +532,14 @@ function drawLane(y0, h, rgb, f, t) {
   laneCtx.strokeStyle = 'rgba(' + rgb + ',' + res.toFixed(3) + ')'; laneCtx.lineWidth = 2; laneCtx.stroke();
 }
 const laneStart = performance.now();
+// the lanes are a 2D canvas outside ship.viewport, so nothing else tells them
+// they have scrolled away; without this they stroke thousands of segments a
+// frame for a canvas nobody can see
+let laneSeen = true;
+if (typeof IntersectionObserver === 'function') new IntersectionObserver(es => { laneSeen = es[es.length - 1].isIntersecting; }, { rootMargin: '80px' }).observe(laneCv);
 (function laneFrame(now) {
   requestAnimationFrame(laneFrame);
-  if (!laneW || document.hidden) return;
+  if (!laneW || document.hidden || !laneSeen) return;
   const t = ship.motion ? (now - laneStart) / 1000 : 0;
   laneCtx.setTransform(laneDpr, 0, 0, laneDpr, 0, 0); laneCtx.clearRect(0, 0, laneW, laneH);
   laneCtx.strokeStyle = 'rgba(196,228,255,.1)'; laneCtx.lineWidth = 1; laneCtx.beginPath(); laneCtx.moveTo(0, laneH / 2); laneCtx.lineTo(laneW, laneH / 2); laneCtx.stroke();
